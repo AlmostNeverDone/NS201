@@ -97,8 +97,8 @@ flowchart LR
     R3 ---|netd| N6["node6<br/>Client (Lynx)<br/>192.168.4.100"]
 ```
 
-* node1 hosts both the Apache web server and the private CA, for lab convenience only<br/>
-node1 同時擔任 Apache Web Server 與私有 CA，僅為實驗方便
+* node1 hosts both the Apache web server and the private CA. This setup is kept deliberately, so that the risk of concentrating trust on an exposed host can be analysed in this project and in a follow-up audit project. It is not a recommended production design<br/>
+node1 同時擔任 Apache Web Server 與私有 CA。此配置為刻意保留，目的是在本專題與後續稽核專題中，分析將信任集中於對外主機的風險，並非建議的正式環境設計
 
 * node6 acts as the remote client, three routing hops away from the server<br/>
 node6 為遠端用戶端，與伺服器之間相隔三台路由器
@@ -123,7 +123,7 @@ node6 為遠端用戶端，與伺服器之間相隔三台路由器
 
 <h2>Practice｜實踐</h2>
 
-<h3>Part 1｜Private Certificate Authority</h3>
+<h3 align="center"><code>Part 1｜Private Certificate Authority</code></h3>
 
 The private CA used in this project was built in a separate project: [Creating a Certificate Authority for Web Server Security](https://github.com/AlmostNeverDone/NS106). It covers the CA key pair, the self-signed root certificate, the OpenSSL CA directory structure and the signing policy.
 
@@ -131,7 +131,7 @@ The private CA used in this project was built in a separate project: [Creating a
 
 <br/>
 
-<h3>Part 2｜Server Certificate and Apache HTTPS</h3>
+<h3 align="center"><code>Part 2｜Server Certificate and Apache HTTPS</code></h3>
 
 <p align="center">
 <b>Task 1-1: Create the Server Certificate Signing Request<br/> (建立伺服器憑證簽署請求)</b><br/>
@@ -178,7 +178,7 @@ CA 簽署此請求，簽發的憑證顯示主體為伺服器、簽發者為 CA�
 <br />
 </p>
 
-<h3>Part 3｜Hostname Resolution and Client Trust</h3>
+<h3 align="center"><code>Part 3｜Hostname Resolution and Client Trust</code></h3>
 
 <p align="center">
 <b>Task 5-1: Resolve the Server Hostname on the Client<br/> (在用戶端設定主機名稱解析)</b><br/>
@@ -204,7 +204,7 @@ Lynx 顯示 SSL 憑證錯誤，代表 HTTPS 服務已運作，但用戶端尚未
 <br />
 </p>
 
-<h3>Part 4｜Traffic Analysis</h3>
+<h3 align="center"><code>Part 4｜Traffic Analysis</code></h3>
 
 <p align="center">
 <b>Task 7-1: HTTP Plaintext TCP Stream<br/> (HTTP 明文 TCP 串流)</b><br/>
@@ -247,6 +247,9 @@ Lynx 顯示 SSL 憑證錯誤，代表 HTTPS 服務已運作，但用戶端尚未
 <br />
 * Loading the server private key into Wireshark did not decrypt the session, because the DHE key exchange provides forward secrecy.<br/>
 將伺服器私鑰載入 Wireshark 仍無法解密此連線，因為 DHE 金鑰交換提供前向保密<br/>
+<br />
+* By contrast, the same method decrypted an RDP session in [Decrypting RDP Connections](https://github.com/AlmostNeverDone/TA106), because that session used RSA key exchange without forward secrecy.<br/>
+相較之下，[解密 RDP 連線](https://github.com/AlmostNeverDone/TA106)以相同方法成功解密 RDP 連線，因為該連線使用不具前向保密的 RSA 金鑰交換<br/>
 <br />
 <br />
 <b>Task 10: Handshake After Trusting the CA<br/> (信任 CA 後的 TLS 交握)</b><br/>
@@ -323,5 +326,6 @@ Cryptographic risk also changes over time. The CA/Browser Forum is shortening th
 * [CA/Browser Forum] [Baseline Requirements](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)<br/>
 * [NIST] [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://csrc.nist.gov/pubs/fips/203/final)<br/>
 * [Related Project] [Creating a Certificate Authority for Web Server Security](https://github.com/AlmostNeverDone/NS106)<br/>
+* [Related Project] [Decrypting RDP Connections](https://github.com/AlmostNeverDone/TA106)<br/>
 * [Related Project] [Certificate Management and Automation with OpenSSL and Bash](https://github.com/AlmostNeverDone/SN104)<br/>
 <br/>
