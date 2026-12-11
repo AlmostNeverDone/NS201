@@ -135,42 +135,42 @@ The private CA used in this project was built in a separate project: [Creating a
 
 <p align="center">
 <b>Task 1-1: Create the Server Certificate Signing Request<br/> (建立伺服器憑證簽署請求)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Create the Server Certificate Signing Request"/>
+<img src="https://i.imgur.com/ejQkLuv.jpeg" height="80%" width="80%" alt="Create the Server Certificate Signing Request"/>
 <br />
 * Created a CSR from a separate server private key, with the lab domain as its Common Name.<br/>
 以獨立的伺服器私鑰建立 CSR，並以實驗網域作為通用名稱 (CN)<br/>
 <br />
 <br />
 <b>Task 1-2: Issue the Server Certificate with the Private CA<br/> (由私有 CA 簽發伺服器憑證)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Issue the Server Certificate with the Private CA"/>
+<img src="https://i.imgur.com/s3HGXu0.jpeg" height="80%" width="80%" alt="Issue the Server Certificate with the Private CA"/>
 <br />
 * The CA signed the request, and the issued certificate shows the server as its subject, the CA as its issuer and a one-year validity period.<br/>
 CA 簽署此請求，簽發的憑證顯示主體為伺服器、簽發者為 CA，有效期為一年<br/>
 <br />
 <br />
 <b>Task 2: Install the Certificate and Restrict Private Key Access<br/> (安裝憑證並限制私鑰存取)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Install the Certificate and Restrict Private Key Access"/>
+<img src="https://i.imgur.com/D94FOCc.jpeg" height="80%" width="80%" alt="Install the Certificate and Restrict Private Key Access"/>
 <br />
 * Restricted the server private key to its owner (<code>chmod 600</code>), so an ordinary user can no longer read it.<br/>
 將伺服器私鑰限制為僅擁有者可存取，一般使用者已無法讀取<br/>
 <br />
 <br />
 <b>Task 3-1: Bind the Server Name to the HTTPS Virtual Host<br/> (設定 HTTPS 虛擬主機的伺服器名稱)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Bind the Server Name to the HTTPS Virtual Host"/>
+<img src="https://i.imgur.com/knPkaCv.jpeg" height="80%" width="80%" alt="Bind the Server Name to the HTTPS Virtual Host"/>
 <br />
 * Set the Apache ServerName to match the Common Name in the server certificate.<br/>
 將 Apache 的 ServerName 設定為與伺服器憑證的通用名稱一致<br/>
 <br />
 <br />
 <b>Task 3-2: Point Apache to the Server Certificate and Private Key<br/> (指定 Apache 使用的伺服器憑證與私鑰)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Point Apache to the Server Certificate and Private Key"/>
+<img src="https://i.imgur.com/7pKcAkU.jpeg" height="80%" width="80%" alt="Point Apache to the Server Certificate and Private Key"/>
 <br />
 * Replaced the default self-signed (snakeoil) files with the CA-issued certificate and its private key.<br/>
 以 CA 簽發的憑證與對應私鑰，取代預設的自簽 (snakeoil) 憑證檔<br/>
 <br />
 <br />
 <b>Task 4: Enable the HTTPS Site and Verify Listening Ports<br/> (啟用 HTTPS 站台並確認監聽連接埠)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Enable the HTTPS Site and Verify Listening Ports"/>
+<img src="https://i.imgur.com/boIlip4.jpeg" height="80%" width="80%" alt="Enable the HTTPS Site and Verify Listening Ports"/>
 <br />
 * After the configuration test passed, Apache listened on both port 80 (HTTP) and port 443 (HTTPS).<br/>
 設定檢查通過後，Apache 同時監聽 80 埠 (HTTP) 與 443 埠 (HTTPS)<br/>
@@ -182,21 +182,21 @@ CA 簽署此請求，簽發的憑證顯示主體為伺服器、簽發者為 CA�
 
 <p align="center">
 <b>Task 5-1: Resolve the Server Hostname on the Client<br/> (在用戶端設定主機名稱解析)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Resolve the Server Hostname on the Client"/>
+<img src="https://i.imgur.com/D1ehtWr.jpeg" height="80%" width="80%" alt="Resolve the Server Hostname on the Client"/>
 <br />
 * Mapped the lab domain to the server IP in <code>/etc/hosts</code>, a simplified substitute for DNS in this lab.<br/>
 在 <code>/etc/hosts</code> 中將實驗網域對應到伺服器 IP，作為本實驗中 DNS 的簡化替代<br/>
 <br />
 <br />
 <b>Task 5-2: HTTPS Access Before Trusting the CA<br/> (信任 CA 前的 HTTPS 存取)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="HTTPS Access Before Trusting the CA"/>
+<img src="https://i.imgur.com/XfPfMyv.jpeg" height="80%" width="80%" alt="HTTPS Access Before Trusting the CA"/>
 <br />
 * Lynx raised an SSL certificate error, showing that the HTTPS service works but the client does not yet trust the private CA.<br/>
 Lynx 顯示 SSL 憑證錯誤，代表 HTTPS 服務已運作，但用戶端尚未信任此私有 CA<br/>
 <br />
 <br />
 <b>Task 6: Install the CA in the Client Trust Store and Verify the Chain<br/> (將 CA 加入用戶端信任庫並驗證憑證鏈)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Install the CA in the Client Trust Store and Verify the Chain"/>
+<img src="https://i.imgur.com/hc5yMQd.jpeg" height="80%" width="80%" alt="Install the CA in the Client Trust Store and Verify the Chain"/>
 <br />
 * After the CA was added to the system trust store, OpenSSL returned "Verify return code: 0 (ok)" for the server certificate chain.<br/>
 將 CA 加入系統信任庫後，OpenSSL 對伺服器憑證鏈回傳驗證成功 (0 ok)<br/>
@@ -208,42 +208,42 @@ Lynx 顯示 SSL 憑證錯誤，代表 HTTPS 服務已運作，但用戶端尚未
 
 <p align="center">
 <b>Task 7-1: HTTP Plaintext TCP Stream<br/> (HTTP 明文 TCP 串流)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="HTTP Plaintext TCP Stream"/>
+<img src="https://i.imgur.com/XsePwxt.jpeg" height="80%" width="80%" alt="HTTP Plaintext TCP Stream"/>
 <br />
 * The full HTTP request and response headers, including the server software version, were readable to anyone on the path.<br/>
 完整的 HTTP 請求與回應標頭，包括伺服器軟體版本，對路徑上的任何人都清楚可見<br/>
 <br />
 <br />
 <b>Task 7-2: HTTPS Encrypted TCP Stream<br/> (HTTPS 加密 TCP 串流)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="HTTPS Encrypted TCP Stream"/>
+<img src="blob:https://imgur.com/7a19e5c0-888b-42db-8cbe-57ba40336bd3" height="80%" width="80%" alt="HTTPS Encrypted TCP Stream"/>
 <br />
 * Application data became unreadable, but certificate fields such as the domain, organisation and location were still visible during the handshake.<br/>
 應用層資料已無法閱讀，但交握過程中的網域、組織、地點等憑證欄位仍然可見<br/>
 <br />
 <br />
 <b>Task 8-1: TLS Handshake Sequence<br/> (TLS 交握流程)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="TLS Handshake Sequence"/>
+<img src="https://i.imgur.com/E4r12Sl.jpeg" height="80%" width="80%" alt="TLS Handshake Sequence"/>
 <br />
 * Client Hello, Server Hello with Certificate, Server Key Exchange, Client Key Exchange and Change Cipher Spec were followed by encrypted application data.<br/>
 依序完成 Client Hello、Server Hello 與憑證、伺服器與用戶端金鑰交換、Change Cipher Spec，之後才傳送加密的應用資料<br/>
 <br />
 <br />
 <b>Task 8-2: Negotiated TLS Version and Cipher Suite<br/> (協商的 TLS 版本與加密套件)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Negotiated TLS Version and Cipher Suite"/>
+<img src="https://i.imgur.com/yFENECl.jpeg" height="80%" width="80%" alt="Negotiated TLS Version and Cipher Suite"/>
 <br />
 * The session used TLS 1.0 with TLS_DHE_RSA_WITH_AES_128_CBC_SHA, a protocol version that has since been deprecated.<br/>
 此連線使用 TLS 1.0 與 TLS_DHE_RSA_WITH_AES_128_CBC_SHA，該協定版本現已被正式棄用<br/>
 <br />
 <br />
 <b>Task 8-3: Server Certificate Signature Algorithm<br/> (伺服器憑證的簽章演算法)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Server Certificate Signature Algorithm"/>
+<img src="https://i.imgur.com/w4mDk9a.jpeg" height="80%" width="80%" alt="Server Certificate Signature Algorithm"/>
 <br />
 * The certificate issued by the lab CA was signed with sha1WithRSAEncryption, a hash algorithm no longer accepted for publicly trusted certificates.<br/>
 實驗 CA 簽發的憑證使用 sha1WithRSAEncryption 簽章，公開信任的憑證已不再接受此雜湊演算法<br/>
 <br />
 <br />
 <b>Task 9: Decryption Attempt with the Server Private Key<br/> (以伺服器私鑰嘗試解密)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Decryption Attempt with the Server Private Key"/>
+<img src="https://i.imgur.com/NzP0lca.jpeg" height="80%" width="80%" alt="Decryption Attempt with the Server Private Key"/>
 <br />
 * Loading the server private key into Wireshark did not decrypt the session, because the DHE key exchange provides forward secrecy.<br/>
 將伺服器私鑰載入 Wireshark 仍無法解密此連線，因為 DHE 金鑰交換提供前向保密<br/>
@@ -253,7 +253,7 @@ Lynx 顯示 SSL 憑證錯誤，代表 HTTPS 服務已運作，但用戶端尚未
 <br />
 <br />
 <b>Task 10: Handshake After Trusting the CA<br/> (信任 CA 後的 TLS 交握)</b><br/>
-<img src="圖片網址" height="80%" width="80%" alt="Handshake After Trusting the CA"/>
+<img src="https://i.imgur.com/ZfeDsuD.jpeg" height="80%" width="80%" alt="Handshake After Trusting the CA"/>
 <br />
 * The handshake after the client trusted the CA looked essentially the same as before, because trust is decided on the client, not on the wire.<br/>
 用戶端信任 CA 後的交握，和信任前幾乎相同，因為是否信任是在用戶端判斷，而不是在網路傳輸中<br/>
