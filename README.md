@@ -151,7 +151,7 @@ CA 簽署此請求，簽發的憑證顯示主體為伺服器、簽發者為 CA�
 <b>Task 2: Install the Certificate and Restrict Private Key Access<br/> (安裝憑證並限制私鑰存取)</b><br/>
 <img src="圖片網址" height="80%" width="80%" alt="Install the Certificate and Restrict Private Key Access"/>
 <br />
-* Restricted the server private key to its owner (`chmod 600`), so an ordinary user can no longer read it.<br/>
+* Restricted the server private key to its owner (<code>chmod 600</code>), so an ordinary user can no longer read it.<br/>
 將伺服器私鑰限制為僅擁有者可存取，一般使用者已無法讀取<br/>
 <br />
 <br />
@@ -184,8 +184,8 @@ CA 簽署此請求，簽發的憑證顯示主體為伺服器、簽發者為 CA�
 <b>Task 5-1: Resolve the Server Hostname on the Client<br/> (在用戶端設定主機名稱解析)</b><br/>
 <img src="圖片網址" height="80%" width="80%" alt="Resolve the Server Hostname on the Client"/>
 <br />
-* Mapped the lab domain to the server IP in `/etc/hosts`, a simplified substitute for DNS in this lab.<br/>
-在 `/etc/hosts` 中將實驗網域對應到伺服器 IP，作為本實驗中 DNS 的簡化替代<br/>
+* Mapped the lab domain to the server IP in <code>/etc/hosts</code>, a simplified substitute for DNS in this lab.<br/>
+在 <code>/etc/hosts</code> 中將實驗網域對應到伺服器 IP，作為本實驗中 DNS 的簡化替代<br/>
 <br />
 <br />
 <b>Task 5-2: HTTPS Access Before Trusting the CA<br/> (信任 CA 前的 HTTPS 存取)</b><br/>
@@ -248,8 +248,8 @@ Lynx 顯示 SSL 憑證錯誤，代表 HTTPS 服務已運作，但用戶端尚未
 * Loading the server private key into Wireshark did not decrypt the session, because the DHE key exchange provides forward secrecy.<br/>
 將伺服器私鑰載入 Wireshark 仍無法解密此連線，因為 DHE 金鑰交換提供前向保密<br/>
 <br />
-* By contrast, the same method decrypted an RDP session in [Decrypting RDP Connections](https://github.com/AlmostNeverDone/TA106), because that session used RSA key exchange without forward secrecy.<br/>
-相較之下，[解密 RDP 連線](https://github.com/AlmostNeverDone/TA106)以相同方法成功解密 RDP 連線，因為該連線使用不具前向保密的 RSA 金鑰交換<br/>
+* By contrast, the same method decrypted an RDP session in <a href="https://github.com/AlmostNeverDone/TA106">Decrypting RDP Connections</a>, because that session used RSA key exchange without forward secrecy.<br/>
+相較之下，<a href="https://github.com/AlmostNeverDone/TA106">解密 RDP 連線</a>以相同方法成功解密 RDP 連線，因為該連線使用不具前向保密的 RSA 金鑰交換<br/>
 <br />
 <br />
 <b>Task 10: Handshake After Trusting the CA<br/> (信任 CA 後的 TLS 交握)</b><br/>
