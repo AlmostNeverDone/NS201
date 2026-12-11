@@ -215,7 +215,7 @@ Lynx 顯示 SSL 憑證錯誤，代表 HTTPS 服務已運作，但用戶端尚未
 <br />
 <br />
 <b>Task 7-2: HTTPS Encrypted TCP Stream<br/> (HTTPS 加密 TCP 串流)</b><br/>
-<img src="blob:https://imgur.com/7a19e5c0-888b-42db-8cbe-57ba40336bd3" height="80%" width="80%" alt="HTTPS Encrypted TCP Stream"/>
+<img src="https://i.imgur.com/vvTQp2A.jpeg" height="80%" width="80%" alt="HTTPS Encrypted TCP Stream"/>
 <br />
 * Application data became unreadable, but certificate fields such as the domain, organisation and location were still visible during the handshake.<br/>
 應用層資料已無法閱讀，但交握過程中的網域、組織、地點等憑證欄位仍然可見<br/>
