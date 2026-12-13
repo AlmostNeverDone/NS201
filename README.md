@@ -97,8 +97,8 @@ flowchart LR
     R3 ---|netd| N6["node6<br/>Client (Lynx)<br/>192.168.4.100"]
 ```
 
-* node1 hosts both the Apache web server and the private CA. This setup is kept deliberately, so that the risk of concentrating trust on an exposed host can be analysed in this project and in a follow-up audit project. It is not a recommended production design<br/>
-node1 同時擔任 Apache Web Server 與私有 CA。此配置為刻意保留，目的是在本專題與後續稽核專題中，分析將信任集中於對外主機的風險，並非建議的正式環境設計
+* node1 hosts both the Apache web server and the private CA. This setup is kept deliberately, so that the risk of concentrating trust on an exposed host can be analysed in this project and in a follow-up audit project, <a href="https://github.com/AlmostNeverDone/GRC103">GRC103</a>. It is not a recommended production design<br/>
+node1 同時擔任 Apache Web Server 與私有 CA。此配置為刻意保留，目的是在本專題與後續稽核專題 <a href="https://github.com/AlmostNeverDone/GRC103">GRC103</a> 中，分析將信任集中於對外主機的風險，並非建議的正式環境設計
 
 * node6 acts as the remote client, three routing hops away from the server<br/>
 node6 為遠端用戶端，與伺服器之間相隔三台路由器
@@ -277,9 +277,9 @@ The analysis also showed that a working HTTPS service is not necessarily a secur
 
 分析結果也顯示，能運作的 HTTPS 服務不等於安全的服務。此環境協商使用 TLS 1.0 與 CBC 加密套件，實驗 CA 也以 SHA-1 簽發憑證，這兩者在現代部署中都不可接受。
 
-A follow-up internal audit project evaluates these findings against ISO/IEC 27001:2022 Annex A as reference criteria.
+The follow-up internal audit project, [GRC103](https://github.com/AlmostNeverDone/GRC103), evaluates these findings against ISO/IEC 27001:2022 Annex A as reference criteria.
 
-後續的內部稽核專題，將以 ISO/IEC 27001:2022 附錄 A 為參考準則，評估這些發現事項。
+後續的內部稽核專題 [GRC103](https://github.com/AlmostNeverDone/GRC103)，以 ISO/IEC 27001:2022 附錄 A 為參考準則，評估這些發現事項。
 
 <br />
 <br />
@@ -327,5 +327,6 @@ Cryptographic risk also changes over time. The CA/Browser Forum is shortening th
 * [NIST] [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://csrc.nist.gov/pubs/fips/203/final)<br/>
 * [Related Project] [Creating a Certificate Authority for Web Server Security](https://github.com/AlmostNeverDone/NS106)<br/>
 * [Related Project] [Decrypting RDP Connections](https://github.com/AlmostNeverDone/TA106)<br/>
+* [Related Project] [ISO 27001 Annex A Audit of a Legacy HTTPS Lab Environment with a Private CA](https://github.com/AlmostNeverDone/GRC103)<br/>
 * [Related Project] [Certificate Management and Automation with OpenSSL and Bash](https://github.com/AlmostNeverDone/SN104)<br/>
 <br/>
